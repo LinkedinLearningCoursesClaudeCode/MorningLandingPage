@@ -37,16 +37,43 @@
       gap: 4rem;
     }
 
-    /* ---- Date ---- */
+    /* ---- Date banner ---- */
+
+    .date-banner {
+      background: linear-gradient(135deg, #8B6914 0%, #D4AF37 28%, #FFD700 50%, #D4AF37 72%, #8B6914 100%);
+      padding: 1.25rem 1.75rem;
+      border-radius: 10px;
+      position: relative;
+      overflow: hidden;
+      box-shadow:
+        0 4px 24px rgba(212, 175, 55, 0.45),
+        0 2px 8px rgba(0, 0, 0, 0.4),
+        inset 0 1px 0 rgba(255, 255, 255, 0.25),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.2);
+    }
+
+    .date-banner::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 50%;
+      background: linear-gradient(to bottom, rgba(255, 255, 255, 0.12), transparent);
+      border-radius: 10px 10px 0 0;
+      pointer-events: none;
+    }
 
     .date {
       font-family: 'Montserrat', system-ui, sans-serif;
       font-weight: 800;
-      font-size: clamp(2rem, 5vw, 3rem);
+      font-size: clamp(1.75rem, 5vw, 2.75rem);
       letter-spacing: -0.02em;
       line-height: 1.1;
-      color: #FFFFFF;
+      color: #1A1200;
       text-transform: uppercase;
+      text-shadow: 0 1px 2px rgba(255, 255, 255, 0.2), 0 -1px 1px rgba(0, 0, 0, 0.15);
+      position: relative;
     }
 
     /* ---- Priorities ---- */
@@ -107,6 +134,31 @@
     }
 
     /* ---- Quote ---- */
+
+    @keyframes quoteGlow {
+      0%, 100% {
+        box-shadow:
+          0 0 8px rgba(26, 171, 255, 0.35),
+          0 0 20px rgba(26, 171, 255, 0.18),
+          0 0 40px rgba(26, 171, 255, 0.08);
+        border-color: rgba(26, 171, 255, 0.35);
+      }
+      50% {
+        box-shadow:
+          0 0 16px rgba(26, 171, 255, 0.7),
+          0 0 36px rgba(26, 171, 255, 0.35),
+          0 0 64px rgba(26, 171, 255, 0.18);
+        border-color: rgba(26, 171, 255, 0.85);
+      }
+    }
+
+    .quote-wrapper {
+      border: 1px solid rgba(26, 171, 255, 0.35);
+      border-radius: 10px;
+      padding: 1.375rem 1.75rem;
+      background: rgba(26, 171, 255, 0.04);
+      animation: quoteGlow 3s ease-in-out infinite;
+    }
 
     .quote {
       font-family: 'Montserrat', system-ui, sans-serif;
@@ -178,7 +230,9 @@
 <body>
   <main class="container">
 
-    <div id="date" class="date"></div>
+    <div class="date-banner">
+      <div id="date" class="date"></div>
+    </div>
 
     <div class="priorities">
       <div class="priority-row">
@@ -207,7 +261,9 @@
     <!--
       QUOTE: Edit the text inside the <p> tag below to change the quote.
     -->
-    <p class="quote">Vision without Execution is Hallucination.</p>
+    <div class="quote-wrapper">
+      <p class="quote">Vision without Execution is Hallucination.</p>
+    </div>
 
     <!--
       LAUNCH BUTTONS
